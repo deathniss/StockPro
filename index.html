@@ -3,283 +3,264 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ResellPro — Profit Calculator</title>
+  <title>StockPro — Inventory & Profit Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', -apple-system, sans-serif;
-      background: #0b0d11;
-      color: #e8eaed;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .container {
-      max-width: 520px;
-      width: 100%;
-      background: #13161c;
-      border-radius: 24px;
-      padding: 36px 32px;
-      border: 1px solid #1f232b;
-      box-shadow: 0 20px 60px rgba(0,0,0,.5);
-    }
-    .badge {
-      display: inline-block;
-      background: #1a5cff;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-      padding: 4px 12px;
-      border-radius: 100px;
-      margin-bottom: 12px;
-    }
-    h1 {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -.03em;
-      margin-bottom: 4px;
-    }
-    .sub {
-      color: #9aa0ab;
-      font-size: 14px;
-      margin-bottom: 28px;
-    }
-    .form-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .field.full { grid-column: 1 / -1; }
-    label {
-      font-size: 12px;
-      font-weight: 600;
-      color: #9aa0ab;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-    }
-    .input-wrap {
-      position: relative;
-    }
-    .input-wrap .prefix {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #5f6672;
-      font-weight: 500;
-      font-size: 15px;
-    }
-    input {
-      width: 100%;
-      padding: 12px 14px 12px 28px;
-      background: #1a1e26;
-      border: 1px solid #262b35;
-      border-radius: 12px;
-      color: #e8eaed;
-      font-size: 15px;
-      font-weight: 500;
-      font-family: inherit;
-      outline: none;
-      transition: border .2s;
-    }
-    input:focus { border-color: #1a5cff; }
-    input[type=number]::-webkit-inner-spin-button,
-    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
-    input[type=number] { -moz-appearance: textfield; }
-    .no-prefix input { padding-left: 14px; }
-    .results {
-      margin-top: 24px;
-      background: #0d1016;
-      border-radius: 16px;
-      padding: 20px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .result-item { text-align: center; }
-    .result-item.full { grid-column: 1 / -1; }
-    .result-item .value {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -.02em;
-      line-height: 1.1;
-    }
-    .result-item .green { color: #22c55e; }
-    .result-item .red { color: #ef4444; }
-    .result-item .label {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: #6b7280;
-      margin-top: 4px;
-    }
-    .separator {
-      height: 1px;
-      background: #1f232b;
-      margin: 6px 0 2px;
-      grid-column: 1 / -1;
-    }
-    .btn-group {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
-    }
-    .btn {
-      flex: 1;
-      padding: 14px;
-      border: none;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      transition: opacity .2s, transform .1s;
-    }
-    .btn:active { transform: scale(.97); }
-    .btn-primary {
-      background: #1a5cff;
-      color: #fff;
-    }
-    .btn-primary:hover { opacity: .9; }
-    .btn-secondary {
-      background: #1f232b;
-      color: #e8eaed;
-    }
-    .btn-secondary:hover { opacity: .8; }
-    .watermark {
-      text-align: center;
-      margin-top: 24px;
-      font-size: 12px;
-      color: #3a404a;
-    }
-    @media (max-width: 480px) {
-      .container { padding: 24px 18px; }
-      .row { grid-template-columns: 1fr; }
-      .results { grid-template-columns: 1fr; }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',sans-serif;background:#0b0d11;color:#e8eaed;min-height:100vh;padding:20px}
+    .app{max-width:960px;margin:0 auto}
+    .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px}
+    .header h1{font-size:26px;font-weight:800;letter-spacing:-.03em}
+    .header .badge{background:#1a5cff;color:#fff;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 12px;border-radius:100px;margin-left:10px}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:28px}
+    .stat-card{background:#13161c;border:1px solid #1f232b;border-radius:16px;padding:16px;text-align:center}
+    .stat-card .val{font-size:26px;font-weight:800;letter-spacing:-.02em}
+    .stat-card .lab{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;margin-top:4px}
+    .stat-card .green{color:#22c55e}
+    .stat-card .red{color:#ef4444}
+    .stat-card .blue{color:#3b82f6}
+    .card{background:#13161c;border:1px solid #1f232b;border-radius:16px;padding:20px;margin-bottom:20px}
+    .card h2{font-size:16px;font-weight:700;margin-bottom:16px}
+    .form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:12px}
+    .field{display:flex;flex-direction:column;gap:4px}
+    .field label{font-size:11px;font-weight:600;color:#9aa0ab;text-transform:uppercase;letter-spacing:.04em}
+    .input-wrap{position:relative}
+    .input-wrap .pre{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#5f6672;font-weight:500;font-size:15px}
+    input,select{width:100%;padding:10px 14px 10px 28px;background:#1a1e26;border:1px solid #262b35;border-radius:10px;color:#e8eaed;font-size:14px;font-weight:500;font-family:inherit;outline:none;transition:border .2s}
+    select{padding-left:14px;cursor:pointer}
+    input:focus,select:focus{border-color:#1a5cff}
+    input[type=number]{-moz-appearance:textfield}
+    input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
+    .no-pre input{padding-left:14px}
+    .btn{padding:10px 24px;border:none;border-radius:10px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;transition:opacity .2s,transform .1s}
+    .btn:active{transform:scale(.97)}
+    .btn-primary{background:#1a5cff;color:#fff}
+    .btn-primary:hover{opacity:.9}
+    .btn-danger{background:#dc2626;color:#fff}
+    .btn-danger:hover{opacity:.9}
+    .btn-sm{padding:6px 14px;font-size:12px}
+    .btn-outline{background:transparent;border:1px solid #262b35;color:#9aa0ab}
+    .btn-outline:hover{border-color:#3a404a;color:#e8eaed}
+    .actions{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+    .form-actions{margin-top:16px;display:flex;gap:10px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th{text-align:left;padding:10px 12px;color:#6b7280;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #1f232b;white-space:nowrap}
+    td{padding:10px 12px;border-bottom:1px solid #191d24;white-space:nowrap}
+    tr:hover td{background:#0d1016}
+    .tag{display:inline-block;padding:2px 10px;border-radius:100px;font-size:11px;font-weight:600}
+    .tag-sold{background:#052e16;color:#22c55e}
+    .tag-listed{background:#1c3d5a;color:#60a5fa}
+    .tag-pending{background:#3a2d0a;color:#fbbf24}
+    .empty{text-align:center;color:#5f6672;padding:40px 20px;font-size:14px}
+    .filters{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+    .filters select,.filters input{width:auto;min-width:140px;padding:8px 12px;font-size:13px}
+    .filters .btn{padding:8px 16px;font-size:12px}
+    .export-bar{display:flex;gap:10px;justify-content:flex-end;margin-bottom:12px}
+    @media(max-width:640px){
+      body{padding:12px}
+      .stats{grid-template-columns:1fr 1fr}
+      .form-row{grid-template-columns:1fr}
+      .header{flex-direction:column;align-items:flex-start}
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="badge">ResellPro &trade;</div>
-    <h1>Profit Calculator</h1>
-    <p class="sub">Know your margins before you buy.</p>
-
-    <div class="form-grid">
-      <div class="row">
-        <div class="field">
-          <label>Purchase price</label>
-          <div class="input-wrap"><span class="prefix">$</span><input type="number" id="cost" step="0.01" min="0" value="0"></div>
-        </div>
-        <div class="field">
-          <label>Selling price</label>
-          <div class="input-wrap"><span class="prefix">$</span><input type="number" id="sell" step="0.01" min="0" value="0"></div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="field">
-          <label>Platform fee (%)</label>
-          <div class="input-wrap no-prefix"><input type="number" id="fee" step="0.1" min="0" max="100" value="5.9"></div>
-        </div>
-        <div class="field">
-          <label>Quantity</label>
-          <div class="input-wrap no-prefix"><input type="number" id="qty" min="1" value="1"></div>
-        </div>
-      </div>
-      <div class="field full">
-        <label>Shipping / extra cost</label>
-        <div class="input-wrap"><span class="prefix">$</span><input type="number" id="extra" step="0.01" min="0" value="0"></div>
-      </div>
+<div class="app">
+  <div class="header">
+    <div><h1>StockPro <span class="badge">v1.0</span></h1></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-outline" onclick="exportCSV()">Export CSV</button>
+      <button class="btn btn-outline" onclick="resetDB()">Reset data</button>
     </div>
-
-    <div class="results" id="results">
-      <div class="result-item">
-        <div class="value" id="profitVal">$0.00</div>
-        <div class="label">Profit</div>
-      </div>
-      <div class="result-item">
-        <div class="value" id="roiVal">0%</div>
-        <div class="label">ROI</div>
-      </div>
-      <div class="separator"></div>
-      <div class="result-item">
-        <div class="value" id="totalCost">$0.00</div>
-        <div class="label">Total cost</div>
-      </div>
-      <div class="result-item">
-        <div class="value" id="revenue">$0.00</div>
-        <div class="label">Revenue</div>
-      </div>
-      <div class="separator"></div>
-      <div class="result-item full">
-        <div class="value green" id="breakeven">$0.00</div>
-        <div class="label">Break-even price (per unit)</div>
-      </div>
-    </div>
-
-    <div class="btn-group">
-      <button class="btn btn-primary" onclick="calc()">Calculate</button>
-      <button class="btn btn-secondary" onclick="reset()">Reset</button>
-    </div>
-
-    <div class="watermark">Made for resellers &bull; v1.0</div>
   </div>
 
-  <script>
-    const $ = id => document.getElementById(id);
-    function fmt(n) { return '$' + n.toFixed(2); }
+  <div class="stats" id="stats"></div>
 
-    function calc() {
-      const cost = parseFloat($('cost').value) || 0;
-      const sell = parseFloat($('sell').value) || 0;
-      const feePct = parseFloat($('fee').value) || 0;
-      const qty = parseInt($('qty').value) || 1;
-      const extra = parseFloat($('extra').value) || 0;
+  <div class="card">
+    <h2>Add item</h2>
+    <div class="form-row">
+      <div class="field"><label>Item name</label><div class="input-wrap no-pre"><input type="text" id="itemName" placeholder="Nike Air Force 1..."></div></div>
+      <div class="field"><label>Platform</label><div class="input-wrap no-pre"><select id="itemPlatform"><option>eBay</option><option>Amazon</option><option>Facebook</option><option>StockX</option><option>GOAT</option><option>Depop</option><option>Vinted</option><option>Other</option></select></div></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Purchase price</label><div class="input-wrap"><span class="pre">$</span><input type="number" id="itemBuy" step="0.01" min="0"></div></div>
+      <div class="field"><label>Selling price</label><div class="input-wrap"><span class="pre">$</span><input type="number" id="itemSell" step="0.01" min="0"></div></div>
+      <div class="field"><label>Fees (%)</label><div class="input-wrap no-pre"><input type="number" id="itemFee" step="0.1" min="0" value="13"></div></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label>Shipping / extra</label><div class="input-wrap"><span class="pre">$</span><input type="number" id="itemShip" step="0.01" min="0" value="0"></div></div>
+      <div class="field"><label>Status</label><div class="input-wrap no-pre"><select id="itemStatus"><option value="Pending">Pending</option><option value="Listed">Listed</option><option value="Sold">Sold</option></select></div></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" onclick="addItem()">Add item</button>
+    </div>
+  </div>
 
-      const totalCost = cost * qty + extra;
-      const feeAmount = sell * qty * (feePct / 100);
-      const revenue = sell * qty - feeAmount;
-      const profit = revenue - totalCost;
-      const roi = totalCost > 0 ? (profit / totalCost) * 100 : 0;
-      const breakeven = qty > 0 ? (totalCost / qty) / (1 - feePct / 100) : 0;
+  <div class="card">
+    <h2>Inventory</h2>
+    <div class="filters">
+      <select id="filterPlatform" onchange="render()"><option value="">All platforms</option></select>
+      <select id="filterStatus" onchange="render()"><option value="">All statuses</option><option value="Pending">Pending</option><option value="Listed">Listed</option><option value="Sold">Sold</option></select>
+      <input type="text" id="filterSearch" placeholder="Search..." oninput="render()" style="min-width:120px">
+    </div>
+    <div class="table-wrap">
+      <table><thead><tr>
+        <th onclick="sortBy('name')" style="cursor:pointer">Item ↕</th>
+        <th onclick="sortBy('platform')" style="cursor:pointer">Platform ↕</th>
+        <th onclick="sortBy('buy')" style="cursor:pointer">Cost ↕</th>
+        <th onclick="sortBy('sell')" style="cursor:pointer">Sold ↕</th>
+        <th onclick="sortBy('profit')" style="cursor:pointer">Profit ↕</th>
+        <th onclick="sortBy('roi')" style="cursor:pointer">ROI ↕</th>
+        <th>Status</th>
+        <th></th>
+      </tr></thead>
+      <tbody id="tbody"></tbody></table>
+      <div class="empty" id="emptyMsg">No items yet. Add your first flip above.</div>
+    </div>
+  </div>
+</div>
 
-      $('profitVal').textContent = fmt(profit);
-      $('profitVal').className = 'value ' + (profit >= 0 ? 'green' : 'red');
-      $('roiVal').textContent = roi.toFixed(1) + '%';
-      $('roiVal').className = 'value ' + (roi >= 0 ? 'green' : 'red');
-      $('totalCost').textContent = fmt(totalCost);
-      $('revenue').textContent = fmt(revenue);
-      $('breakeven').textContent = fmt(breakeven);
+<script>
+  let items = JSON.parse(localStorage.getItem('stockpro_items')||'[]');
+  let sortCol = 'date', sortDir = -1;
+
+  function save(){localStorage.setItem('stockpro_items',JSON.stringify(items))}
+
+  function addItem(){
+    const name = document.getElementById('itemName').value.trim();
+    if(!name) return alert('Item name required');
+    items.push({
+      id: Date.now()+Math.random(),
+      name,
+      platform: document.getElementById('itemPlatform').value,
+      buy: parseFloat(document.getElementById('itemBuy').value)||0,
+      sell: parseFloat(document.getElementById('itemSell').value)||0,
+      fee: parseFloat(document.getElementById('itemFee').value)||0,
+      ship: parseFloat(document.getElementById('itemShip').value)||0,
+      status: document.getElementById('itemStatus').value,
+      date: Date.now()
+    });
+    save();
+    ['itemName','itemBuy','itemSell','itemShip'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('itemName').focus();
+    render();
+  }
+
+  function deleteItem(id){if(confirm('Delete item?')){items=items.filter(i=>i.id!==id);save();render()}}
+
+  function toggleStatus(id){
+    const item = items.find(i=>i.id===id);
+    if(!item) return;
+    const map = {Pending:'Listed',Listed:'Sold',Sold:'Pending'};
+    item.status = map[item.status]||'Pending';
+    save();render();
+  }
+
+  function getProfit(i){ return i.status==='Sold' ? i.sell-i.sell*(i.fee/100)-i.buy-i.ship : 0 }
+  function getROI(i){ const p=getProfit(i); return i.buy>0 ? (p/(i.buy+i.ship))*100 : 0 }
+
+  function render(){
+    const platform = document.getElementById('filterPlatform').value;
+    const status = document.getElementById('filterStatus').value;
+    const search = document.getElementById('filterSearch').value.toLowerCase();
+
+    let filtered = items.filter(i=>{
+      if(platform && i.platform!==platform) return false;
+      if(status && i.status!==status) return false;
+      if(search && !i.name.toLowerCase().includes(search)) return false;
+      return true;
+    });
+
+    filtered.sort((a,b)=>{
+      let va,vb;
+      if(sortCol==='name'){va=a.name.toLowerCase();vb=b.name.toLowerCase()}
+      else if(sortCol==='platform'){va=a.platform.toLowerCase();vb=b.platform.toLowerCase()}
+      else if(sortCol==='buy'){va=a.buy;vb=b.buy}
+      else if(sortCol==='sell'){va=a.sell;vb=b.sell}
+      else if(sortCol==='profit'){va=getProfit(a);vb=getProfit(b)}
+      else if(sortCol==='roi'){va=getROI(a);vb=getROI(b)}
+      else {va=a.date;vb=b.date}
+      return va<vb?-sortDir:va>vb?sortDir:0;
+    });
+
+    const tbody = document.getElementById('tbody');
+    const empty = document.getElementById('emptyMsg');
+    if(filtered.length===0){
+      tbody.innerHTML=''; empty.style.display='block'; renderStats();
+      return
     }
+    empty.style.display='none';
+    tbody.innerHTML = filtered.map(i=>{
+      const pf = i.status==='Sold' ? getProfit(i) : 0;
+      const roi = i.status==='Sold' ? getROI(i) : 0;
+      const tagCls = i.status==='Sold'?'tag-sold':i.status==='Listed'?'tag-listed':'tag-pending';
+      const pfCls = pf>=0?'green':'red';
+      return `<tr>
+        <td style="font-weight:600">${esc(i.name)}</td>
+        <td>${esc(i.platform)}</td>
+        <td>$${i.buy.toFixed(2)}</td>
+        <td>${i.status==='Sold'?'$'+i.sell.toFixed(2):'—'}</td>
+        <td class="${pfCls}" style="font-weight:700">${i.status==='Sold'?'$'+pf.toFixed(2):'—'}</td>
+        <td class="${pfCls}" style="font-weight:700">${i.status==='Sold'?roi.toFixed(1)+'%':'—'}</td>
+        <td><span class="tag ${tagCls}" onclick="toggleStatus(${i.id})" style="cursor:pointer">${i.status}</span></td>
+        <td><button class="btn btn-danger btn-sm" onclick="deleteItem(${i.id})">✕</button></td>
+      </tr>`
+    }).join('');
+    renderStats();
+  }
 
-    function reset() {
-      $('cost').value = 0;
-      $('sell').value = 0;
-      $('fee').value = 5.9;
-      $('qty').value = 1;
-      $('extra').value = 0;
-      calc();
-    }
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 
-    document.querySelectorAll('input').forEach(inp => inp.addEventListener('input', calc));
-    calc();
-  </script>
+  function renderStats(){
+    const totalItems = items.length;
+    const sold = items.filter(i=>i.status==='Sold');
+    const totalProfit = sold.reduce((s,i)=>s+getProfit(i),0);
+    const totalInvest = sold.reduce((s,i)=>s+i.buy+i.ship,0);
+    const roi = totalInvest>0 ? (totalProfit/totalInvest)*100 : 0;
+    const pending = items.filter(i=>i.status!=='Sold');
+    const pCost = pending.reduce((s,i)=>s+i.buy+i.ship,0);
+
+    document.getElementById('stats').innerHTML = `
+      <div class="stat-card"><div class="val">${totalItems}</div><div class="lab">Total items</div></div>
+      <div class="stat-card"><div class="val">${sold.length}</div><div class="lab">Sold</div></div>
+      <div class="stat-card"><div class="val ${totalProfit>=0?'green':'red'}">${totalProfit<0?'-':''}$${Math.abs(totalProfit).toFixed(2)}</div><div class="lab">Total profit</div></div>
+      <div class="stat-card"><div class="val ${roi>=0?'green':'red'}">${roi.toFixed(1)}%</div><div class="lab">ROI (sold)</div></div>
+      <div class="stat-card"><div class="val blue">$${pCost.toFixed(2)}</div><div class="lab">Inventory value</div></div>
+      <div class="stat-card"><div class="val blue">${pending.length}</div><div class="lab">Items to sell</div></div>
+    `;
+
+    const sel = document.getElementById('filterPlatform');
+    const platforms = [...new Set(items.map(i=>i.platform))];
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">All platforms</option>'+platforms.map(p=>`<option${p===cur?' selected':''}>${p}</option>`).join('');
+  }
+
+  function sortBy(col){
+    if(sortCol===col) sortDir*=-1; else {sortCol=col;sortDir=-1}
+    render()
+  }
+
+  function exportCSV(){
+    if(items.length===0) return alert('No data to export');
+    const headers = ['Name','Platform','Buy Price','Sell Price','Fee%','Shipping','Status','Profit','ROI%'];
+    const rows = items.map(i=>{
+      const pf = i.status==='Sold'?getProfit(i).toFixed(2):0;
+      const roi = i.status==='Sold'?getROI(i).toFixed(1):0;
+      return [i.name,i.platform,i.buy.toFixed(2),i.sell.toFixed(2),i.fee,i.ship.toFixed(2),i.status,pf,roi];
+    });
+    const csv = [headers,...rows].map(r=>r.map(v=>`"${v}"`).join(',')).join('\n');
+    const blob = new Blob([csv],{type:'text/csv'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'stockpro_export_'+new Date().toISOString().slice(0,10)+'.csv';
+    a.click();
+  }
+
+  function resetDB(){if(confirm('Delete ALL data?')){items=[];save();render()}}
+
+  render();
+</script>
 </body>
 </html>
